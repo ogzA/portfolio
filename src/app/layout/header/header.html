@@ -1,38 +1,43 @@
+<!-- Used twice: in the desktop header and in the mobile menu -->
+<ng-template #langSwitch>
+  <div
+    class="lang-switch"
+    role="group"
+    aria-label="Language"
+    [class.de-active]="currentLang() === 'de'"
+  >
+    <button
+      type="button"
+      class="lang-option"
+      [class.active]="currentLang() === 'en'"
+      [attr.aria-pressed]="currentLang() === 'en'"
+      (click)="useLanguage('en'); mobileMenu.hidePopover()"
+    >
+      EN
+    </button>
+    <button
+      type="button"
+      class="lang-option"
+      [class.active]="currentLang() === 'de'"
+      [attr.aria-pressed]="currentLang() === 'de'"
+      (click)="useLanguage('de'); mobileMenu.hidePopover()"
+    >
+      DE
+    </button>
+  </div>
+</ng-template>
+
 <header class="header" [class.scrolled]="isScrolled()">
   <div class="content-wrapper">
     <div class="header-left">
-      <div
-        class="lang-switch"
-        role="group"
-        aria-label="Language"
-        [class.de-active]="currentLang() === 'de'"
-      >
-        <button
-          type="button"
-          class="lang-option"
-          [class.active]="currentLang() === 'en'"
-          [attr.aria-pressed]="currentLang() === 'en'"
-          (click)="useLanguage('en')"
-        >
-          EN
-        </button>
-        <button
-          type="button"
-          class="lang-option"
-          [class.active]="currentLang() === 'de'"
-          [attr.aria-pressed]="currentLang() === 'de'"
-          (click)="useLanguage('de')"
-        >
-          DE
-        </button>
-      </div>
+      <ng-container [ngTemplateOutlet]="langSwitch" />
 
       <nav class="nav">
         <ul class="nav-list">
           <li class="nav-item"><a href="#about-me">About me</a></li>
           <li class="nav-item"><a href="#skills">Skills</a></li>
           <li class="nav-item"><a href="#projects">Projects</a></li>
-          <li class="nav-item"><a href="#contact">Contact</a></li>
+          <li class="nav-item"><a href="#contact-me">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -40,5 +45,30 @@
     <a class="header-logo" href="/">
       <img src="assets/images/oguz-logo-white-2.png" width="250" alt="Oğuz Akankan" />
     </a>
+
+    <button class="burger-btn" type="button" popovertarget="mobile-menu" aria-label="Menu">
+      <span class="burger-icon"></span>
+    </button>
+
+    <!-- Native popover: closes on outside click and Escape without extra code -->
+    <div #mobileMenu class="mobile-menu" id="mobile-menu" popover>
+      <nav aria-label="Mobile">
+        <ul class="mobile-nav-list">
+          <li class="nav-item">
+            <a href="#about-me" (click)="mobileMenu.hidePopover()">About me</a>
+          </li>
+          <li class="nav-item">
+            <a href="#skills" (click)="mobileMenu.hidePopover()">Skills</a>
+          </li>
+          <li class="nav-item">
+            <a href="#projects" (click)="mobileMenu.hidePopover()">Projects</a>
+          </li>
+          <li class="nav-item">
+            <a href="#contact-me" (click)="mobileMenu.hidePopover()">Contact</a>
+          </li>
+        </ul>
+      </nav>
+      <ng-container [ngTemplateOutlet]="langSwitch" />
+    </div>
   </div>
 </header>

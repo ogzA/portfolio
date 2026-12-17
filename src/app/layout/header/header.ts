@@ -1,7 +1,8 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, signal } from '@angular/core';
 
 @Component({
-  imports: [],
+  imports: [NgTemplateOutlet],
   selector: 'app-header',
   styleUrl: './header.scss',
   templateUrl: './header.html',

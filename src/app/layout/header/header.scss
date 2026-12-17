@@ -33,6 +33,10 @@
     align-items: center;
     gap: rem(24);
 
+    @media (max-width: 900px) {
+      display: none;
+    }
+
     .nav-list {
       display: flex;
       align-items: center;
@@ -74,6 +78,69 @@
     }
   }
 }
+
+// #region Mobile menu
+
+.burger-btn {
+  display: none;
+  padding: 0;
+
+  @media (max-width: 900px) {
+    display: block;
+  }
+
+  .burger-icon {
+    display: block;
+    width: rem(48);
+    height: rem(48);
+    background-color: white; // the svg is only the mask, so the icon can change its color
+    mask: url('../../../../public/assets/images/icons/burger-menu.svg') center / contain no-repeat;
+    transition: background-color 150ms ease;
+  }
+
+  &:hover .burger-icon,
+  &:has(+ .mobile-menu:popover-open) .burger-icon {
+    background-color: $color-primary;
+  }
+
+  &:focus-visible {
+    border-radius: rem(8);
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+}
+
+.mobile-menu {
+  display: none;
+  inset: rem(80) rem(16) auto auto;
+  flex-direction: column;
+  gap: rem(20);
+  padding: rem(40) rem(76);
+  border: 1px solid $color-primary;
+  border-radius: rem(30);
+  background: $gradient-bg;
+  color: white;
+
+  // Only on small screens, so an open menu disappears when the window gets wider
+  &:popover-open {
+    @media (max-width: 900px) {
+      display: flex;
+    }
+  }
+
+  &::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+
+  .mobile-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: rem(20);
+    font-size: rem(18);
+  }
+}
+
+// #endregion
 
 // #region Language switch
 

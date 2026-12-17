@@ -6,7 +6,7 @@
   justify-content: center;
   min-height: 100svh;
   overflow: hidden; // clips the rotated marquee band at the edges
-  background: linear-gradient(55.22deg, #1c1c1c 36.26%, #08463b 93.28%);
+  background: $gradient-bg;
 
   // 3 columns: scroll arrow | content | social links
   .content-wrapper {
