@@ -14,16 +14,12 @@ interface Testimonial {
 export class Testimonials {
   testimonials: Testimonial[] = [
     {
-      text: 'Oğuz has proven to be a reliable group partner. His technical skills and proactive approach were crucial to the success of our project.',
-      author: 'H.Janisch - Team Partner',
+      text: 'Oguz impresses with a remarkable depth of technical knowledge that he consistently brings to his work. Especially when it comes to Git, I was able to learn a great deal from him. With his structured and confident approach, he resolves even complex challenges—both his own and those across the team—with apparent ease. His enthusiasm for development is unmistakable and is directly reflected in the high quality of his results. You can rely on him in every respect—a true all-rounder who enriches any team.',
+      author: 'Ron Ellrich - Frontend Developer',
     },
     {
-      text: 'I had the good fortune of working with Oğuz in a group project at the Developer Akademie. He always stayed calm, communicated clearly and made sure our team was set up for success.',
-      author: 'A.Fischer - Team Partner',
-    },
-    {
-      text: 'Our project benefited enormously from Oğuz’s efficient way of working and his eye for clean, well-structured code.',
-      author: 'T.Schulz - Frontend Developer',
+      text: 'Oguz built key parts of our project Join: contact management, the Supabase connection, and sign-up and login with validation. Even on complex tasks, he reliably delivered well-thought-out solutions and clean code. Whenever we got stuck, he was a great help with debugging. What I value most is his calm and empathetic nature: even under pressure, he kept the overview and helped the team stay focused on our goal.',
+      author: 'Sven Apel - Developer Akademie - Frontend Developer',
     },
   ];
 
