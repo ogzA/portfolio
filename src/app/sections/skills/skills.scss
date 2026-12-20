@@ -12,7 +12,28 @@
 }
 
 .skills-content {
+  position: relative;
+  isolation: isolate; // keeps the glow behind the card but above the section background
   flex: 0 0 rem(520);
+
+  // Green glow behind the card
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 66%;
+    left: rem(-56);
+    width: rem(640);
+    aspect-ratio: 1;
+    background: radial-gradient(
+      closest-side,
+      rgba(#08463b, 0.35) 40%,
+      rgba(#08463b, 0.25) 70%,
+      transparent
+    );
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
 
   .skills-label {
     margin-bottom: rem(16);
@@ -26,7 +47,7 @@
   padding: rem(32);
   border: 1px solid $color-primary;
   border-radius: rem(30);
-  background-color: rgba($color-primary, 0.08);
+  background-color: rgba($color-primary, 0.1);
 
   .skills-title {
     margin-bottom: rem(40);
