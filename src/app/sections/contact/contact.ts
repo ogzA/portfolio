@@ -1,6 +1,3 @@
-// Vorübergehend zum Testen
-import { JsonPipe } from '@angular/common';
-
 import { Component, DOCUMENT, inject } from '@angular/core';
 import {
   FormBuilder,
@@ -17,7 +14,7 @@ const NO_EDGE_SPACES = /^\S(?:[\s\S]*\S)?$/;
 const EMAIL_PATTERN = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
 @Component({
-  imports: [ReactiveFormsModule, JsonPipe],
+  imports: [ReactiveFormsModule],
   selector: 'app-contact',
   styleUrl: './contact.scss',
   templateUrl: './contact.html',
@@ -43,7 +40,7 @@ export class Contact {
   );
 
   get email() {
-    return this.contactForm.get('email')?.value;
+    return this.contactForm.get('email');
   }
 
   /* 
@@ -71,7 +68,19 @@ export class Contact {
     });
   }
 
-export class Contact {}
+  formSubmit() {
+    // Enter submits without blur, this writes the last typed value into the form first
+    (this.document.activeElement as HTMLElement | null)?.blur();
+
+    if (this.contactForm.invalid) {
+      this.contactForm.markAllAsTouched();
+      return;
+    }
+
+    console.log(this.contactForm.value);
+    this.contactForm.reset();
+  }
+
   formReset() {
     this.contactForm.reset();
   }
